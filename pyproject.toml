@@ -1,0 +1,35 @@
+[project]
+name = "agentic-loop"
+version = "0.1.0"
+description = "A simple agentic loop implementation using Claude and Docker"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "docker>=7.0.0",
+    "pydantic>=2.0.0",
+    "rich>=13.0.0",
+    "tenacity>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
